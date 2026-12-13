@@ -46,6 +46,7 @@ EXPECTED = {
     "google/imagen-4": (0, 0, 0, None),
     "google/nano-banana": (10, 9, 7, "image_input"),
     "google/nano-banana-2": (14, 13, 10, "image_input"),
+    "google/nano-banana-3": (14, 13, 10, "image_input"),
     "google/nano-banana-pro": (14, 13, 10, "image_input"),
     "qwen/qwen-image-2-pro": (1, 0, 10, "image"),
     "qwen/qwen-image-edit-2511": (0, 9, 10, "image"),

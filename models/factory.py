@@ -16,6 +16,7 @@ from . import (
     imagen,  # noqa: F401
     nano_banana,  # noqa: F401
     nano_banana_2,  # noqa: F401
+    nano_banana_3,  # noqa: F401
     nano_banana_pro,  # noqa: F401
     qwen_image,  # noqa: F401
     qwen_image_edit_plus,  # noqa: F401
