@@ -1,6 +1,6 @@
 # Dream Prompter - GIMP Plugin
 
-Dream Prompter brings powerful AI models from Replicate directly into GIMP for intelligent image generation and editing. Choose from multiple advanced models including Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image 2.5 Sunburst, Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and Stable Diffusion 3.5 Large Turbo.
+Dream Prompter brings powerful AI models from Replicate directly into GIMP for intelligent image generation and editing. Choose from multiple advanced models including Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image 2.5 Sunburst, Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana 3, Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and Stable Diffusion 3.5 Large Turbo.
 
 ![Dream Prompter](screenshots/dream-prompter.png)
 
@@ -8,7 +8,7 @@ Dream Prompter brings powerful AI models from Replicate directly into GIMP for i
 
 - 🎨 **AI Image Generation**: Create new images from text descriptions
 - ✨ **AI Image Editing**: Transform existing images with natural language prompts
-- 🤖 **Multiple AI Models**: Choose from Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image 2.5 Sunburst, Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and Stable Diffusion 3.5 Large Turbo
+- 🤖 **Multiple AI Models**: Choose from Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image 2.5 Sunburst, Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana 3, Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and Stable Diffusion 3.5 Large Turbo
 - 🖼️ **Reference Images**: Support for multiple reference images (varies by model)
 - 🔄 **Smart Layer Management**: Automatically creates properly named layers
 - 🎯 **Dual Operation Modes**: Seamlessly switch between editing and generation
@@ -136,6 +136,7 @@ yay -S dream-prompter
 │   ├── imagen.py
 │   ├── nano_banana.py
 │   ├── nano_banana_2.py
+│   ├── nano_banana_3.py
 │   ├── nano_banana_pro.py
 │   ├── qwen_image.py
 │   ├── qwen_image_edit_plus.py
@@ -312,6 +313,15 @@ The limits below describe plugin support. File-size caps are plugin limits per r
 - **Formats**: PNG, JPEG, WebP
 - **Special Features**: Multiple resolutions (1K/2K/4K), extended aspect ratios (including 1:4, 4:1, 1:8, 8:1), Google Search and Image Search grounding, improved text rendering
 
+**Nano Banana 3** (`google/nano-banana-3`) - Google's image generation and editing model with native transparent backgrounds:
+
+- **Capabilities**: Both generation and editing
+- **Reference Images**: Up to 14 for generation, 13 additional references for editing
+- **File Size**: Maximum 10 MiB per reference file
+- **Formats**: PNG, JPEG, WebP
+- **Special Features**: Native transparent backgrounds (also removes the background from an input image when editing), resolutions up to 8K (1K/2K/4K/8K), adjustable thinking level, improved text rendering
+- **More Info**: [Replicate Model Page](https://replicate.com/google/nano-banana-3)
+
 **Nano Banana Pro** (`google/nano-banana-pro`) - Google's Gemini 3 Pro state of the art model:
 
 - **Capabilities**: Both generation and editing
@@ -470,6 +480,7 @@ The plugin is organized into focused modules with a clean model-driven architect
 - **`models/imagen.py`** - Imagen 4 model implementation
 - **`models/nano_banana.py`** - Nano Banana model implementation
 - **`models/nano_banana_2.py`** - Nano Banana 2 model implementation
+- **`models/nano_banana_3.py`** - Nano Banana 3 model implementation
 - **`models/nano_banana_pro.py`** - Nano Banana Pro model implementation
 - **`models/qwen_image.py`** - Qwen Image 2 Pro model implementation
 - **`models/qwen_image_edit_plus.py`** - Qwen Image Edit 2511 model implementation
@@ -616,4 +627,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Credits
 
-Built with Replicate's API providing access to multiple advanced AI models including Black Forest Labs' Flux 2 Pro, OpenAI's GPT Image 1.5, OpenAI's GPT Image 2, OpenAI's GPT Image 2.5 Sunburst, xAI's Grok Imagine Image 2, Google's Imagen 4, Google's Nano Banana, Google's Nano Banana 2, Google's Nano Banana Pro, Qwen's Image 2 Pro, Qwen's Image Edit 2511, ByteDance's Seedream 5 Pro, and Stability AI's Stable Diffusion 3.5 Large Turbo.
+Built with Replicate's API providing access to multiple advanced AI models including Black Forest Labs' Flux 2 Pro, OpenAI's GPT Image 1.5, OpenAI's GPT Image 2, OpenAI's GPT Image 2.5 Sunburst, xAI's Grok Imagine Image 2, Google's Imagen 4, Google's Nano Banana, Google's Nano Banana 2, Google's Nano Banana 3, Google's Nano Banana Pro, Qwen's Image 2 Pro, Qwen's Image Edit 2511, ByteDance's Seedream 5 Pro, and Stability AI's Stable Diffusion 3.5 Large Turbo.
