@@ -59,6 +59,7 @@ class ParameterDefinition:
         step: Any = None,
         supported_modes: list[ParameterMode] | None = None,
         is_secret: bool = False,
+        choice_labels: dict[str, str] | None = None,
     ):
         self.name = name
         self.param_type = param_type
@@ -66,6 +67,7 @@ class ParameterDefinition:
         self.label = label or name
         self.description = description or ""
         self.choices = choices or []
+        self.choice_labels = choice_labels or {}
         self.min_value = min_value
         self.max_value = max_value
         self.step = step
@@ -207,6 +209,11 @@ class BaseModel(ABC):
     @abstractmethod
     def supported_mime_types(self) -> list[str]:
         """Input formats accepted by the plugin for this model."""
+
+    @property
+    def transparent_output_format(self) -> OutputFormat | None:
+        """Required format when transparent_background is enabled, if any."""
+        return None
 
     @abstractmethod
     def build_edit_input(

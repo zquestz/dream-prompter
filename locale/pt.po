@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dream Prompter 1.7.0\n"
+"Project-Id-Version: Dream Prompter 1.8.0\n"
 "Report-Msgid-Bugs-To: quest@mac.com\n"
-"POT-Creation-Date: 2026-10-06 18:16-1000\n"
-"PO-Revision-Date: 2026-10-06 18:04-1000\n"
+"POT-Creation-Date: 2026-12-19 12:37-1000\n"
+"PO-Revision-Date: 2026-12-19 12:28-1000\n"
 "Last-Translator: Translation Team\n"
 "Language-Team: Portuguese\n"
 "Language: pt\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: dialog_gtk.py:742
+#: dialog_gtk.py:777
 #, python-brace-format
 msgid "({size:.0f} KiB)"
 msgstr "({size:.0f} KiB)"
 
-#: dialog_gtk.py:738
+#: dialog_gtk.py:773
 #, python-brace-format
 msgid "({size:.1f} MiB)"
 msgstr "({size:.1f} MiB)"
@@ -45,11 +45,11 @@ msgstr "Gerado por IA: {prompt}"
 msgid "AI Layer"
 msgstr "Camada IA"
 
-#: dialog_gtk.py:466
+#: dialog_gtk.py:498
 msgid "AI Model"
 msgstr "Modelo de IA"
 
-#: dialog_gtk.py:655
+#: dialog_gtk.py:690
 msgid "AI Prompt"
 msgstr "Prompt de IA"
 
@@ -73,7 +73,7 @@ msgstr[1] "Adicionadas {count} camadas"
 msgid "Adding layer {num}..."
 msgstr "Adicionando camada {num}..."
 
-#: dialog_gtk.py:312
+#: dialog_gtk.py:344
 msgid "Additional Images (Optional)"
 msgstr "Imagens Adicionais (Opcional)"
 
@@ -84,8 +84,9 @@ msgstr "Todos os arquivos"
 #: models/flux_pro.py:177 models/gpt_image.py:149 models/gpt_image_2.py:148
 #: models/grok_imagine_image_2.py:179 models/imagen.py:142
 #: models/nano_banana.py:162 models/nano_banana_2.py:182
-#: models/nano_banana_pro.py:177 models/qwen_image.py:177
-#: models/seedream.py:176 models/stable_diffusion_large_turbo.py:177
+#: models/nano_banana_3.py:131 models/nano_banana_pro.py:177
+#: models/qwen_image.py:177 models/seedream.py:176
+#: models/stable_diffusion_large_turbo.py:177
 msgid "Aspect Ratio"
 msgstr "Proporção"
 
@@ -123,7 +124,7 @@ msgstr "Construindo solicitação de edição para Replicate..."
 msgid "ByteDance's flagship model for sharp 1K and 2K images"
 msgstr "Modelo carro-chefe da ByteDance para imagens nítidas em 1K e 2K"
 
-#: dialog_events.py:220 dialog_gtk.py:410
+#: dialog_events.py:220 dialog_gtk.py:442
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -135,7 +136,15 @@ msgstr "Cancelando..."
 msgid "Cfg"
 msgstr "Cfg"
 
-#: dialog_gtk.py:340
+#: models/nano_banana_3.py:133
+msgid ""
+"Choose a ratio or match the last reference image. Without a reference, "
+"matching gives a square image."
+msgstr ""
+"Escolha uma proporção ou use a da última imagem de referência. Sem "
+"referências, essa última opção gera uma imagem quadrada."
+
+#: dialog_gtk.py:372
 msgid "Clear selected files"
 msgstr "Limpar arquivos selecionados"
 
@@ -204,7 +213,7 @@ msgstr "Dream Prompter - Criador/Editor de Imagens IA"
 msgid "Dream Prompter..."
 msgstr "Dream Prompter..."
 
-#: dialog_gtk.py:520
+#: dialog_gtk.py:552
 msgid "Edit Image"
 msgstr "Editar Imagem"
 
@@ -216,7 +225,7 @@ msgstr "Modo de edição requer uma camada selecionada"
 msgid "Enable speed optimizations"
 msgstr "Ativar otimizações de velocidade"
 
-#: dialog_gtk.py:373
+#: dialog_gtk.py:405
 msgid "Enter your Replicate API key"
 msgstr "Digite sua chave API do Replicate"
 
@@ -254,7 +263,7 @@ msgstr "Flux 2 Pro"
 #: models/gpt_image.py:211 models/gpt_image_2.py:196
 #: models/gpt_image_2_5_sunburst.py:239 models/imagen.py:152
 #: models/nano_banana.py:183 models/nano_banana_2.py:207
-#: models/nano_banana_pro.py:198
+#: models/nano_banana_3.py:157 models/nano_banana_pro.py:198
 msgid "Format of the output image"
 msgstr "Formato da imagem de saída"
 
@@ -279,11 +288,11 @@ msgstr "GPT Image 2"
 msgid "GPT Image 2.5 Sunburst"
 msgstr "GPT Image 2.5 Sunburst"
 
-#: dialog_events.py:189 dialog_gtk.py:415
+#: dialog_events.py:189 dialog_gtk.py:447
 msgid "Generate Edit"
 msgstr "Gerar Edição"
 
-#: dialog_events.py:192 dialog_gtk.py:525
+#: dialog_events.py:192 dialog_gtk.py:557
 msgid "Generate Image"
 msgstr "Gerar Imagem"
 
@@ -306,7 +315,7 @@ msgstr ""
 "Qualidade de geração. Medium produz os melhores resultados, low é mais "
 "rápido e barato."
 
-#: dialog_gtk.py:393
+#: dialog_gtk.py:425
 #, python-brace-format
 msgid "Get your API key from <a href=\"{url}\">Replicate</a>"
 msgstr "Obtenha sua chave API do <a href=\"{url}\">Replicate</a>"
@@ -330,6 +339,10 @@ msgid ""
 msgstr ""
 "Modelo rápido de geração de imagens do Google com edição conversacional, "
 "fusão de múltiplas imagens e consistência de personagens"
+
+#: models/nano_banana_3.py:35
+msgid "Google's image model with transparency and up to 8K output"
+msgstr "Modelo de imagem do Google com transparência e resolução de até 8K"
 
 #: models/nano_banana_pro.py:39
 msgid "Google's state of the art image generation and editing model"
@@ -360,6 +373,10 @@ msgstr "Altura da imagem gerada no modo texto-para-imagem."
 #: dialog_events.py:288
 msgid "Hide API key"
 msgstr "Ocultar chave API"
+
+#: models/nano_banana_3.py:179
+msgid "High"
+msgstr "Alto"
 
 #: models/flux_pro.py:39
 msgid "High-quality image generation and editing model"
@@ -424,9 +441,17 @@ msgstr "Fidelidade de Entrada"
 msgid "Logs"
 msgstr "Logs"
 
+#: models/nano_banana_3.py:176
+msgid "Lower thinking levels speed up generation."
+msgstr "Níveis de raciocínio mais baixos aceleram a geração."
+
 #: models/qwen_image.py:196
 msgid "Match Reference Image"
 msgstr "Corresponder à Imagem de Referência"
+
+#: models/nano_banana_3.py:149
+msgid "Match last reference"
+msgstr "Como a última referência"
 
 #: image_validation.py:36
 #, python-brace-format
@@ -441,6 +466,14 @@ msgid "Maximum {max} reference image allowed."
 msgid_plural "Maximum {max} reference images allowed."
 msgstr[0] "Máximo de {max} imagem de referência permitida."
 msgstr[1] "Máximo de {max} imagens de referência permitidas."
+
+#: models/nano_banana_3.py:180
+msgid "Medium"
+msgstr "Médio"
+
+#: models/nano_banana_3.py:181
+msgid "Minimal"
+msgstr "Mínimo"
 
 #: dialog_gtk.py:264
 msgid "Model Settings"
@@ -463,6 +496,10 @@ msgstr "Nano Banana (Gemini 2.5 Flash Image)"
 #: models/nano_banana_2.py:48
 msgid "Nano Banana 2 (Gemini 3.1 Flash Image)"
 msgstr "Nano Banana 2 (Gemini 3.1 Flash Image)"
+
+#: models/nano_banana_3.py:40
+msgid "Nano Banana 3"
+msgstr "Nano Banana 3"
 
 #: models/nano_banana_pro.py:44
 msgid "Nano Banana Pro (Gemini 3 Pro)"
@@ -489,7 +526,7 @@ msgstr "Não"
 msgid "No GIMP image provided for editing"
 msgstr "Nenhuma imagem do GIMP fornecida para edição"
 
-#: dialog_gtk.py:329 dialog_gtk.py:800
+#: dialog_gtk.py:361 dialog_gtk.py:835
 msgid "No additional images selected"
 msgstr "Nenhuma imagem adicional selecionada"
 
@@ -556,7 +593,7 @@ msgstr ""
 msgid "OpenAI's next generation image generation model"
 msgstr "Modelo de geração de imagens de próxima geração da OpenAI"
 
-#: dialog_gtk.py:513
+#: dialog_gtk.py:545
 msgid "Operation Mode"
 msgstr "Modo de Operação"
 
@@ -579,8 +616,9 @@ msgstr "Compressão de Saída"
 #: models/flux_pro.py:268 models/gpt_image.py:210 models/gpt_image_2.py:195
 #: models/gpt_image_2_5_sunburst.py:238 models/imagen.py:151
 #: models/nano_banana.py:182 models/nano_banana_2.py:206
-#: models/nano_banana_pro.py:197 models/qwen_image_edit_plus.py:175
-#: models/seedream.py:195 models/stable_diffusion_large_turbo.py:229
+#: models/nano_banana_3.py:156 models/nano_banana_pro.py:197
+#: models/qwen_image_edit_plus.py:175 models/seedream.py:195
+#: models/stable_diffusion_large_turbo.py:229
 msgid "Output Format"
 msgstr "Formato de Saída"
 
@@ -653,7 +691,7 @@ msgstr "Modelo de nova geração da Qwen com renderização de texto aprimorada"
 msgid "Random seed for reproducible results (-1 = random)"
 msgstr "Semente aleatória para resultados reproduzíveis (-1 = aleatório)"
 
-#: dialog_gtk.py:704
+#: dialog_gtk.py:739
 msgid "Ready"
 msgstr "Pronto"
 
@@ -661,7 +699,7 @@ msgstr "Pronto"
 msgid "Remove the selected reference images to continue."
 msgstr "Remova as imagens de referência selecionadas para continuar."
 
-#: dialog_gtk.py:364
+#: dialog_gtk.py:396
 msgid "Replicate API Key"
 msgstr "Chave API do Replicate"
 
@@ -675,7 +713,8 @@ msgid "Replicate API not available. Please install replicate"
 msgstr "API Replicate não disponível. Por favor instale replicate"
 
 #: models/flux_pro.py:198 models/grok_imagine_image_2.py:203
-#: models/nano_banana_2.py:170 models/nano_banana_pro.py:168
+#: models/nano_banana_2.py:170 models/nano_banana_3.py:119
+#: models/nano_banana_pro.py:168
 msgid "Resolution"
 msgstr "Resolução"
 
@@ -691,7 +730,7 @@ msgstr ""
 msgid "Resolution of the generated image"
 msgstr "Resolução da imagem gerada"
 
-#: models/nano_banana_2.py:172
+#: models/nano_banana_2.py:172 models/nano_banana_3.py:121
 msgid ""
 "Resolution of the generated image. Higher resolutions take longer to "
 "generate."
@@ -725,7 +764,7 @@ msgstr "Seedream 5 Pro"
 msgid "Select"
 msgstr "Selecionar"
 
-#: dialog_gtk.py:321
+#: dialog_gtk.py:353
 msgid "Select Images..."
 msgstr "Selecionar Imagens..."
 
@@ -765,7 +804,7 @@ msgstr "Definir se o fundo é transparente ou opaco"
 msgid "Show API key"
 msgstr "Mostrar chave API"
 
-#: dialog_gtk.py:385
+#: dialog_gtk.py:417
 msgid "Show/Hide API key"
 msgstr "Mostrar/Ocultar chave API"
 
@@ -794,6 +833,10 @@ msgstr "A qualidade da imagem gerada"
 msgid "The selected model does not support this operation."
 msgstr "O modelo selecionado não suporta esta operação."
 
+#: models/nano_banana_3.py:175
+msgid "Thinking Level"
+msgstr "Nível de raciocínio"
+
 #: dialog_events.py:355 image_validation.py:50
 msgid "This model accepts no additional images in edit mode."
 msgstr "Este modelo não aceita imagens adicionais no modo de edição."
@@ -807,16 +850,20 @@ msgid ""
 "Transform existing images or generate new images using advanced AI models "
 "from Replicate with natural language prompts. Choose from multiple models "
 "including Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image 2.5 Sunburst, "
-"Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana Pro, "
-"Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and Stable Diffusion "
-"3.5 Large Turbo."
+"Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana 3, "
+"Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and "
+"Stable Diffusion 3.5 Large Turbo."
 msgstr ""
 "Transforme imagens existentes ou gere novas imagens usando modelos avançados "
 "de IA do Replicate com prompts em linguagem natural. Escolha entre vários "
 "modelos incluindo Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image 2.5 "
 "Sunburst, Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano "
-"Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro e Stable "
-"Diffusion 3.5 Large Turbo."
+"Banana 3, Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream "
+"5 Pro e Stable Diffusion 3.5 Large Turbo."
+
+#: models/nano_banana_3.py:165
+msgid "Transparent Background"
+msgstr "Fundo transparente"
 
 #: dialog_threads.py:228
 #, python-brace-format
@@ -848,6 +895,11 @@ msgid ""
 msgstr ""
 "Usar pesquisa web do Google para gerar imagens baseadas em informações em "
 "tempo real"
+
+#: models/nano_banana_3.py:167
+msgid "Use a transparent PNG. For edits, describe what to keep."
+msgstr ""
+"Gere um PNG com fundo transparente. Ao editar, descreva o que deseja manter."
 
 #: models/qwen_image.py:198
 msgid ""
@@ -892,7 +944,7 @@ msgstr "Sua chave API da OpenAI (opcional - usa proxy se não fornecida)"
 msgid "xAI's general-purpose image generation and editing model"
 msgstr "Modelo de geração e edição de imagens de uso geral da xAI"
 
-#: dialog_gtk.py:813
+#: dialog_gtk.py:848
 #, python-brace-format
 msgid "{count} image selected"
 msgid_plural "{count} images selected"
@@ -904,7 +956,7 @@ msgstr[1] "{count} imagens selecionadas"
 msgid "{original} (AI Edit: {prompt})"
 msgstr "{original} (Edição IA: {prompt})"
 
-#: dialog_gtk.py:735
+#: dialog_gtk.py:770
 #, python-brace-format
 msgid "⚠️ ({size:.1f} MiB - Max Size Exceeded)"
 msgstr "⚠️ ({size:.1f} MiB - Tamanho Máximo Excedido)"

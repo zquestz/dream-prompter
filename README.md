@@ -36,7 +36,7 @@ pip install replicate
 
 2. **Extract the release**
 
-   This will create a folder named `dream-prompter-{version}` (e.g., `dream-prompter-1.7.0`)
+   This will create a folder named `dream-prompter-{version}` (e.g., `dream-prompter-1.8.0`)
 
 3. **Move to your GIMP plugins folder with the correct name:**
 
@@ -51,11 +51,11 @@ pip install replicate
 Example for Linux:
 
 ```bash
-# Extract creates dream-prompter-1.7.0/
-unzip dream-prompter-1.7.0.zip
+# Extract creates dream-prompter-1.8.0/
+unzip dream-prompter-1.8.0.zip
 # Move to correct location with correct name
 # Replace ~/.config/GIMP with ~/snap/gimp/current/GIMP if you installed GIMP via Snap
-mv dream-prompter-1.7.0 ~/.config/GIMP/<version>/plug-ins/dream-prompter
+mv dream-prompter-1.8.0 ~/.config/GIMP/<version>/plug-ins/dream-prompter
 ```
 
 4. **Make executable** (Linux/macOS only):
@@ -313,14 +313,16 @@ The limits below describe plugin support. File-size caps are plugin limits per r
 - **Formats**: PNG, JPEG, WebP
 - **Special Features**: Multiple resolutions (1K/2K/4K), extended aspect ratios (including 1:4, 4:1, 1:8, 8:1), Google Search and Image Search grounding, improved text rendering
 
-**Nano Banana 3** (`google/nano-banana-3`) - Google's image generation and editing model with native transparent backgrounds:
+**Nano Banana 3** (`google/nano-banana-3`) - Google's image model with transparency and up to 8K output:
 
 - **Capabilities**: Both generation and editing
-- **Reference Images**: Up to 14 for generation, 13 additional references for editing
+- **Reference Images**: Up to 14 for generation, 13 additional references for editing (plugin limits)
 - **File Size**: Maximum 10 MiB per reference file
-- **Formats**: PNG, JPEG, WebP
-- **Special Features**: Native transparent backgrounds (also removes the background from an input image when editing), resolutions up to 8K (1K/2K/4K/8K), adjustable thinking level, improved text rendering
-- **More Info**: [Replicate Model Page](https://replicate.com/google/nano-banana-3)
+- **Input Formats**: PNG, JPEG, WebP
+- **Output Formats**: JPEG or PNG. Enabling Transparent Background locks the format to PNG. Turning it off restores your previous choice. For a cutout, describe what to keep in the edit prompt.
+- **Aspect Ratio**: Generation defaults to the last reference's proportions, or a square without references. Edits match the current image or selection.
+- **Settings**: 1K (default), 2K, 4K, or 8K resolution and high, medium (default), or minimal thinking.
+- **More Info**: [Replicate Model README](https://replicate.com/google/nano-banana-3/readme) and [API Schema](https://replicate.com/google/nano-banana-3/api/schema)
 
 **Nano Banana Pro** (`google/nano-banana-pro`) - Google's Gemini 3 Pro state of the art model:
 
@@ -544,6 +546,8 @@ On Linux/macOS (POSIX shell):
 ```bash
 LANGUAGE=en python3 -m unittest discover -s tests -v
 ```
+
+The transparency dropdown test skips when GTK has no display. On headless Linux, run the suite with `LANGUAGE=en xvfb-run -a python3 -m unittest discover -s tests -v` to include it.
 
 On Windows (PowerShell):
 

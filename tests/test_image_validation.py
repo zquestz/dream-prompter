@@ -443,7 +443,11 @@ class ValidationTests(unittest.TestCase):
                     field = EXPECTED[name][3]
                     references, expected = self.make_references(limit)
                     if mode == "edit":
-                        expected.insert(0, ("image.png", self.png))
+                        main = ("image.png", self.png)
+                        if name == "google/nano-banana-3":
+                            expected.append(main)
+                        else:
+                            expected.insert(0, main)
                     uploads = []
 
                     def capture(
@@ -691,6 +695,83 @@ class ValidationTests(unittest.TestCase):
                     self.assertIsNone(error)
                     api._execute_api_call.assert_called_once()
 
+    def test_nano_banana_3_generation_defaults_and_aspect_ratio(self):
+        model = self.models["google/nano-banana-3"]
+        self.assertEqual(
+            model.build_generation_input("poster"),
+            {
+                "prompt": "poster",
+                "image_input": [],
+                "resolution": "1K",
+                "aspect_ratio": "1:1",
+                "output_format": "jpg",
+                "transparent_background": False,
+                "thinking_level": "medium",
+            },
+        )
+        images = [Mock(), Mock()]
+        matched = model.build_generation_input("poster", images)
+        self.assertEqual(matched["aspect_ratio"], "match_input_image")
+        self.assertEqual(matched["image_input"], images)
+        for refs in (None, images):
+            with self.subTest(with_references=bool(refs)):
+                fixed = model.build_generation_input(
+                    "poster", refs, aspect_ratio="21:9"
+                )
+                self.assertEqual(fixed["aspect_ratio"], "21:9")
+
+    def test_nano_banana_3_edits_match_export_and_keep_reference_order(self):
+        model = self.models["google/nano-banana-3"]
+        first, second = Mock(), Mock()
+        refs = [first, second]
+        for images in (None, refs):
+            with self.subTest(with_references=bool(images)):
+                payload = model.build_edit_input(
+                    "cutout",
+                    self.png,
+                    images,
+                    user_settings={"aspect_ratio": "3:2"},
+                    aspect_ratio="4:5",
+                )
+                self.assertEqual(payload["aspect_ratio"], "match_input_image")
+                inputs = payload["image_input"]
+                self.assertEqual(inputs[:-1], images or [])
+                with inputs[-1] as export:
+                    self.assertEqual(export.name, "image.png")
+                    self.assertEqual(export.read(), self.png)
+        self.assertEqual(refs, [first, second])
+
+    def test_nano_banana_3_settings_and_transparency_in_both_modes(self):
+        model = self.models["google/nano-banana-3"]
+        settings = {
+            "resolution": "8K",
+            "output_format": "jpg",
+            "transparent_background": True,
+            "thinking_level": "minimal",
+        }
+        for build, args in (
+            (model.build_generation_input, ("poster",)),
+            (model.build_edit_input, ("cutout", Mock())),
+        ):
+            with self.subTest(builder=build.__name__):
+                transparent = build(*args, user_settings=settings)
+                self.assertTrue(transparent["transparent_background"])
+                self.assertEqual(transparent["output_format"], "png")
+                self.assertEqual(transparent["thinking_level"], "minimal")
+                self.assertEqual(transparent["resolution"], "8K")
+                opaque = build(
+                    *args,
+                    user_settings=settings,
+                    transparent_background=False,
+                    thinking_level="high",
+                    google_search=True,
+                )
+                self.assertEqual(opaque["output_format"], "jpg")
+                self.assertEqual(opaque["thinking_level"], "high")
+                self.assertNotIn("google_search", opaque)
+                self.assertTrue(settings["transparent_background"])
+                self.assertEqual(settings["output_format"], "jpg")
+
     def test_default_edit_count_reserves_main_image(self):
         model_type = type(self.model)
         for count in (0, 1, 2, 10):
@@ -809,6 +890,65 @@ class DialogValidationTests(unittest.TestCase):
             Pango.WrapMode.WORD_CHAR
         )
         label.set_max_width_chars.assert_called_once_with(70)
+
+    def test_translated_choice_labels_keep_api_ids(self):
+        ui = DreamPrompterUI()
+        model = get_all_models()["google/nano-banana-3"]
+        with patch("models.nano_banana_3._", side_effect=lambda s: "T-" + s):
+            params = {p.name: p for p in model.get_parameter_definitions()}
+        for name, value, label in (
+            ("thinking_level", "medium", "T-Medium"),
+            ("aspect_ratio", "match_input_image", "T-Match last reference"),
+            ("aspect_ratio", "16:9", "16:9"),
+            ("resolution", "8K", "8K"),
+        ):
+            with (
+                self.subTest(name=name, value=value),
+                patch("dialog_gtk.Gtk.Box"),
+                patch("dialog_gtk.Gtk.Label"),
+                patch("dialog_gtk.Gtk.ComboBoxText") as combo,
+            ):
+                ui._create_parameter_widget(params[name], value)
+                combo.return_value.append.assert_any_call(value, label)
+                combo.return_value.set_active_id.assert_called_once_with(value)
+
+    @patch("dialog_gtk.ModelParameterManager")
+    def test_transparency_preserves_output_format_preference(self, manager):
+        if not Gtk.init_check()[0]:
+            self.skipTest("GTK display required for dropdown signals")
+
+        model = get_all_models()["google/nano-banana-3"]
+        ui = DreamPrompterUI()
+        ui.model_settings_section = Gtk.Box()
+        ui.model_dropdown = Mock(get_active_id=Mock(return_value=model.name))
+        settings = {"output_format": "jpg", "transparent_background": True}
+        values = manager.return_value
+        values.get_all_parameter_values.return_value = settings
+        values.set_parameter_value.side_effect = settings.__setitem__
+
+        for mode in ("generate", "edit"):
+            with self.subTest(mode=mode):
+                ui.update_model_settings_ui(model, mode)
+                output = ui.model_settings_widgets["output_format"]
+                toggle = ui.model_settings_widgets["transparent_background"]
+                self.assertFalse(output.get_sensitive())
+                self.assertEqual(output.get_active_id(), "png")
+                self.assertEqual(settings["output_format"], "jpg")
+
+                toggle.set_active(False)
+                self.assertTrue(output.get_sensitive())
+                self.assertEqual(output.get_active_id(), "jpg")
+                output.set_active_id("png")
+                toggle.set_active(True)
+                toggle.set_active(False)
+                self.assertEqual(output.get_active_id(), "png")
+
+                output.set_active_id("jpg")
+                toggle.set_active(True)
+                self.assertFalse(output.get_sensitive())
+                self.assertEqual(output.get_active_id(), "png")
+                self.assertEqual(settings["output_format"], "jpg")
+                self.assertTrue(settings["transparent_background"])
 
     def test_chooser_rejects_entire_excess_batch(self):
         self.handler.ui.selected_files = ["existing.png"]

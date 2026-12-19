@@ -283,6 +283,10 @@ class DreamPrompterUI:
                     param_container, False, False, 0
                 )
 
+        transparent_format = model.transparent_output_format
+        if transparent_format is not None:
+            self._bind_transparent_output(transparent_format.value)
+
         self.model_settings_section.set_visible(True)
         self.model_settings_section.show_all()
 
@@ -297,6 +301,34 @@ class DreamPrompterUI:
         else:
             if self.progress_bar:
                 self.progress_bar.pulse()
+
+    def _bind_transparent_output(self, required_format):
+        """Show the required format without overwriting the user's choice."""
+        toggle = self.model_settings_widgets.get("transparent_background")
+        output = self.model_settings_widgets.get("output_format")
+        if toggle is None or output is None:
+            return
+
+        preferred_format = output.get_active_id()
+
+        def sync_format(button):
+            nonlocal preferred_format
+            transparent = button.get_active()
+            if transparent:
+                preferred_format = output.get_active_id()
+
+            output.set_sensitive(not transparent)
+            output.handler_block_by_func(self._on_parameter_changed)
+            try:
+                output.set_active_id(
+                    required_format if transparent else preferred_format
+                )
+            finally:
+                output.handler_unblock_by_func(self._on_parameter_changed)
+
+        toggle.connect("toggled", sync_format)
+        if toggle.get_active():
+            sync_format(toggle)
 
     def _clear_existing_file_rows(self):
         """Clear existing file rows from the listbox"""
@@ -546,7 +578,10 @@ class DreamPrompterUI:
         if param_def.param_type == ParameterType.CHOICE:
             widget = Gtk.ComboBoxText()
             for choice in param_def.choices:
-                widget.append(str(choice), str(choice))
+                choice_id = str(choice)
+                widget.append(
+                    choice_id, param_def.choice_labels.get(choice_id, choice_id)
+                )
             if current_value is not None:
                 widget.set_active_id(str(current_value))
             else:

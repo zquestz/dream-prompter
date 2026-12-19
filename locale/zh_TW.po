@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dream Prompter 1.7.0\n"
+"Project-Id-Version: Dream Prompter 1.8.0\n"
 "Report-Msgid-Bugs-To: quest@mac.com\n"
-"POT-Creation-Date: 2026-10-06 18:16-1000\n"
-"PO-Revision-Date: 2026-10-06 18:04-1000\n"
+"POT-Creation-Date: 2026-12-19 12:37-1000\n"
+"PO-Revision-Date: 2026-12-19 12:28-1000\n"
 "Last-Translator: Translation Team\n"
 "Language-Team: Chinese Traditional\n"
 "Language: zh_TW\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dialog_gtk.py:742
+#: dialog_gtk.py:777
 #, python-brace-format
 msgid "({size:.0f} KiB)"
 msgstr "({size:.0f} KiB)"
 
-#: dialog_gtk.py:738
+#: dialog_gtk.py:773
 #, python-brace-format
 msgid "({size:.1f} MiB)"
 msgstr "({size:.1f} MiB)"
@@ -45,11 +45,11 @@ msgstr "AI生成：{prompt}"
 msgid "AI Layer"
 msgstr "AI圖層"
 
-#: dialog_gtk.py:466
+#: dialog_gtk.py:498
 msgid "AI Model"
 msgstr "AI模型"
 
-#: dialog_gtk.py:655
+#: dialog_gtk.py:690
 msgid "AI Prompt"
 msgstr "AI提示詞"
 
@@ -72,7 +72,7 @@ msgstr[0] "已新增 {count} 層"
 msgid "Adding layer {num}..."
 msgstr "正在新增圖層 {num}..."
 
-#: dialog_gtk.py:312
+#: dialog_gtk.py:344
 msgid "Additional Images (Optional)"
 msgstr "附加圖像（可選）"
 
@@ -83,8 +83,9 @@ msgstr "所有檔案"
 #: models/flux_pro.py:177 models/gpt_image.py:149 models/gpt_image_2.py:148
 #: models/grok_imagine_image_2.py:179 models/imagen.py:142
 #: models/nano_banana.py:162 models/nano_banana_2.py:182
-#: models/nano_banana_pro.py:177 models/qwen_image.py:177
-#: models/seedream.py:176 models/stable_diffusion_large_turbo.py:177
+#: models/nano_banana_3.py:131 models/nano_banana_pro.py:177
+#: models/qwen_image.py:177 models/seedream.py:176
+#: models/stable_diffusion_large_turbo.py:177
 msgid "Aspect Ratio"
 msgstr "長寬比"
 
@@ -121,7 +122,7 @@ msgstr "構建Replicate編輯請求..."
 msgid "ByteDance's flagship model for sharp 1K and 2K images"
 msgstr "字節跳動的旗艦模型，可生成清晰的1K和2K圖像"
 
-#: dialog_events.py:220 dialog_gtk.py:410
+#: dialog_events.py:220 dialog_gtk.py:442
 msgid "Cancel"
 msgstr "取消"
 
@@ -133,7 +134,15 @@ msgstr "正在取消..."
 msgid "Cfg"
 msgstr "Cfg"
 
-#: dialog_gtk.py:340
+#: models/nano_banana_3.py:133
+msgid ""
+"Choose a ratio or match the last reference image. Without a reference, "
+"matching gives a square image."
+msgstr ""
+"選擇長寬比，或套用最後一張參考圖像的長寬比。選擇後者但未提供參考圖像時，會產"
+"生正方形圖像。"
+
+#: dialog_gtk.py:372
 msgid "Clear selected files"
 msgstr "清除選定的檔案"
 
@@ -200,7 +209,7 @@ msgstr "Dream Prompter - AI圖像創建器/編輯器"
 msgid "Dream Prompter..."
 msgstr "Dream Prompter..."
 
-#: dialog_gtk.py:520
+#: dialog_gtk.py:552
 msgid "Edit Image"
 msgstr "編輯圖像"
 
@@ -212,7 +221,7 @@ msgstr "編輯模式需要選擇一個圖層"
 msgid "Enable speed optimizations"
 msgstr "啟用速度最佳化"
 
-#: dialog_gtk.py:373
+#: dialog_gtk.py:405
 msgid "Enter your Replicate API key"
 msgstr "輸入您的Replicate API密鑰"
 
@@ -250,7 +259,7 @@ msgstr "Flux 2 Pro"
 #: models/gpt_image.py:211 models/gpt_image_2.py:196
 #: models/gpt_image_2_5_sunburst.py:239 models/imagen.py:152
 #: models/nano_banana.py:183 models/nano_banana_2.py:207
-#: models/nano_banana_pro.py:198
+#: models/nano_banana_3.py:157 models/nano_banana_pro.py:198
 msgid "Format of the output image"
 msgstr "輸出圖像的格式"
 
@@ -275,11 +284,11 @@ msgstr "GPT Image 2"
 msgid "GPT Image 2.5 Sunburst"
 msgstr "GPT Image 2.5 Sunburst"
 
-#: dialog_events.py:189 dialog_gtk.py:415
+#: dialog_events.py:189 dialog_gtk.py:447
 msgid "Generate Edit"
 msgstr "生成編輯"
 
-#: dialog_events.py:192 dialog_gtk.py:525
+#: dialog_events.py:192 dialog_gtk.py:557
 msgid "Generate Image"
 msgstr "生成圖像"
 
@@ -299,7 +308,7 @@ msgid ""
 "cheaper."
 msgstr "生成品質。Medium生成最佳結果，low更快且更便宜。"
 
-#: dialog_gtk.py:393
+#: dialog_gtk.py:425
 #, python-brace-format
 msgid "Get your API key from <a href=\"{url}\">Replicate</a>"
 msgstr "從<a href=\"{url}\">Replicate</a>獲取您的API密鑰"
@@ -321,6 +330,10 @@ msgid ""
 "Google's fast image generation model with conversational editing, multi-"
 "image fusion, and character consistency"
 msgstr "Google 的快速圖像生成模型，支援對話式編輯、多圖像融合和角色一致性"
+
+#: models/nano_banana_3.py:35
+msgid "Google's image model with transparency and up to 8K output"
+msgstr "支援透明背景和最高 8K 輸出的 Google 圖像模型"
 
 #: models/nano_banana_pro.py:39
 msgid "Google's state of the art image generation and editing model"
@@ -349,6 +362,10 @@ msgstr "文本轉圖像模式下生成圖像的高度。"
 #: dialog_events.py:288
 msgid "Hide API key"
 msgstr "隱藏API密鑰"
+
+#: models/nano_banana_3.py:179
+msgid "High"
+msgstr "高"
 
 #: models/flux_pro.py:39
 msgid "High-quality image generation and editing model"
@@ -413,9 +430,17 @@ msgstr "輸入保真度"
 msgid "Logs"
 msgstr "日誌"
 
+#: models/nano_banana_3.py:176
+msgid "Lower thinking levels speed up generation."
+msgstr "降低思考層級可加快圖像生成速度。"
+
 #: models/qwen_image.py:196
 msgid "Match Reference Image"
 msgstr "符合參考圖像"
+
+#: models/nano_banana_3.py:149
+msgid "Match last reference"
+msgstr "符合最後一張參考圖像"
 
 #: image_validation.py:36
 #, python-brace-format
@@ -428,6 +453,14 @@ msgstr[0] "編輯模式下最多允許{max}張參考圖像。"
 msgid "Maximum {max} reference image allowed."
 msgid_plural "Maximum {max} reference images allowed."
 msgstr[0] "最多允許{max}張參考圖像。"
+
+#: models/nano_banana_3.py:180
+msgid "Medium"
+msgstr "中"
+
+#: models/nano_banana_3.py:181
+msgid "Minimal"
+msgstr "最低"
 
 #: dialog_gtk.py:264
 msgid "Model Settings"
@@ -450,6 +483,10 @@ msgstr "Nano Banana (Gemini 2.5 Flash Image)"
 #: models/nano_banana_2.py:48
 msgid "Nano Banana 2 (Gemini 3.1 Flash Image)"
 msgstr "Nano Banana 2 (Gemini 3.1 Flash Image)"
+
+#: models/nano_banana_3.py:40
+msgid "Nano Banana 3"
+msgstr "Nano Banana 3"
 
 #: models/nano_banana_pro.py:44
 msgid "Nano Banana Pro (Gemini 3 Pro)"
@@ -476,7 +513,7 @@ msgstr "否"
 msgid "No GIMP image provided for editing"
 msgstr "未提供用於編輯的GIMP圖像"
 
-#: dialog_gtk.py:329 dialog_gtk.py:800
+#: dialog_gtk.py:361 dialog_gtk.py:835
 msgid "No additional images selected"
 msgstr "未選擇附加圖像"
 
@@ -541,7 +578,7 @@ msgstr "支援精確編輯控制的 OpenAI 影像生成與編輯模型"
 msgid "OpenAI's next generation image generation model"
 msgstr "OpenAI的新一代圖像生成模型"
 
-#: dialog_gtk.py:513
+#: dialog_gtk.py:545
 msgid "Operation Mode"
 msgstr "操作模式"
 
@@ -562,8 +599,9 @@ msgstr "輸出壓縮"
 #: models/flux_pro.py:268 models/gpt_image.py:210 models/gpt_image_2.py:195
 #: models/gpt_image_2_5_sunburst.py:238 models/imagen.py:151
 #: models/nano_banana.py:182 models/nano_banana_2.py:206
-#: models/nano_banana_pro.py:197 models/qwen_image_edit_plus.py:175
-#: models/seedream.py:195 models/stable_diffusion_large_turbo.py:229
+#: models/nano_banana_3.py:156 models/nano_banana_pro.py:197
+#: models/qwen_image_edit_plus.py:175 models/seedream.py:195
+#: models/stable_diffusion_large_turbo.py:229
 msgid "Output Format"
 msgstr "輸出格式"
 
@@ -635,7 +673,7 @@ msgstr "Qwen的新一代模型，具有增強的文字渲染能力"
 msgid "Random seed for reproducible results (-1 = random)"
 msgstr "用於可重現結果的隨機種子（-1 = 隨機）"
 
-#: dialog_gtk.py:704
+#: dialog_gtk.py:739
 msgid "Ready"
 msgstr "就緒"
 
@@ -643,7 +681,7 @@ msgstr "就緒"
 msgid "Remove the selected reference images to continue."
 msgstr "請移除所選參考圖像以繼續。"
 
-#: dialog_gtk.py:364
+#: dialog_gtk.py:396
 msgid "Replicate API Key"
 msgstr "Replicate API密鑰"
 
@@ -657,7 +695,8 @@ msgid "Replicate API not available. Please install replicate"
 msgstr "Replicate API不可用。請安裝replicate"
 
 #: models/flux_pro.py:198 models/grok_imagine_image_2.py:203
-#: models/nano_banana_2.py:170 models/nano_banana_pro.py:168
+#: models/nano_banana_2.py:170 models/nano_banana_3.py:119
+#: models/nano_banana_pro.py:168
 msgid "Resolution"
 msgstr "解析度"
 
@@ -671,7 +710,7 @@ msgstr "以百萬像素為單位的解析度。最高可達4MP，但建議使用
 msgid "Resolution of the generated image"
 msgstr "生成圖像的解析度"
 
-#: models/nano_banana_2.py:172
+#: models/nano_banana_2.py:172 models/nano_banana_3.py:121
 msgid ""
 "Resolution of the generated image. Higher resolutions take longer to "
 "generate."
@@ -703,7 +742,7 @@ msgstr "Seedream 5 Pro"
 msgid "Select"
 msgstr "選擇"
 
-#: dialog_gtk.py:321
+#: dialog_gtk.py:353
 msgid "Select Images..."
 msgstr "選擇圖像..."
 
@@ -742,7 +781,7 @@ msgstr "設定背景是透明還是不透明"
 msgid "Show API key"
 msgstr "顯示API密鑰"
 
-#: dialog_gtk.py:385
+#: dialog_gtk.py:417
 msgid "Show/Hide API key"
 msgstr "顯示/隱藏API密鑰"
 
@@ -771,6 +810,10 @@ msgstr "生成圖像的品質"
 msgid "The selected model does not support this operation."
 msgstr "所選模型不支援此操作。"
 
+#: models/nano_banana_3.py:175
+msgid "Thinking Level"
+msgstr "思考層級"
+
 #: dialog_events.py:355 image_validation.py:50
 msgid "This model accepts no additional images in edit mode."
 msgstr "此模型在編輯模式下不接受額外圖像。"
@@ -784,15 +827,19 @@ msgid ""
 "Transform existing images or generate new images using advanced AI models "
 "from Replicate with natural language prompts. Choose from multiple models "
 "including Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image 2.5 Sunburst, "
-"Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana Pro, "
-"Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and Stable Diffusion "
-"3.5 Large Turbo."
+"Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana 3, "
+"Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and "
+"Stable Diffusion 3.5 Large Turbo."
 msgstr ""
 "使用Replicate的高級AI模型和自然語言提示轉換現有圖像或生成新圖像。可從多個模型"
 "中選擇，包括Flux 2 Pro、GPT Image 1.5、GPT Image 2、GPT Image 2.5 Sunburst、"
-"Grok Imagine Image 2、Imagen 4、Nano Banana、Nano Banana 2、Nano Banana Pro、"
-"Qwen Image 2 Pro、Qwen Image Edit 2511、Seedream 5 Pro和Stable Diffusion 3.5 "
-"Large Turbo。"
+"Grok Imagine Image 2、Imagen 4、Nano Banana、Nano Banana 2、Nano Banana 3、"
+"Nano Banana Pro、Qwen Image 2 Pro、Qwen Image Edit 2511、Seedream 5 Pro和"
+"Stable Diffusion 3.5 Large Turbo。"
+
+#: models/nano_banana_3.py:165
+msgid "Transparent Background"
+msgstr "透明背景"
 
 #: dialog_threads.py:228
 #, python-brace-format
@@ -820,6 +867,10 @@ msgid ""
 "Use Google Web Search grounding to generate images based on real-time "
 "information"
 msgstr "使用 Google 網頁搜尋基礎來根據即時資訊生成圖像"
+
+#: models/nano_banana_3.py:167
+msgid "Use a transparent PNG. For edits, describe what to keep."
+msgstr "產生背景透明的 PNG 圖像。編輯時，請描述要保留的內容。"
 
 #: models/qwen_image.py:198
 msgid ""
@@ -862,7 +913,7 @@ msgstr "您的OpenAI API金鑰（可選 - 如未提供則使用代理）"
 msgid "xAI's general-purpose image generation and editing model"
 msgstr "xAI的通用圖像生成和編輯模型"
 
-#: dialog_gtk.py:813
+#: dialog_gtk.py:848
 #, python-brace-format
 msgid "{count} image selected"
 msgid_plural "{count} images selected"
@@ -873,7 +924,7 @@ msgstr[0] "已選擇{count}張圖像"
 msgid "{original} (AI Edit: {prompt})"
 msgstr "{original}（AI編輯：{prompt}）"
 
-#: dialog_gtk.py:735
+#: dialog_gtk.py:770
 #, python-brace-format
 msgid "⚠️ ({size:.1f} MiB - Max Size Exceeded)"
 msgstr "⚠️ ({size:.1f} MiB - 超出最大大小)"

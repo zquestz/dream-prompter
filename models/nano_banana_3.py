@@ -1,9 +1,4 @@
-"""
-Nano Banana 3 model implementation
-Google's image generation and editing model with native transparent
-backgrounds, object cutouts, and output up to 8K.
-Available through Replicate API
-"""
+"""Nano Banana 3 image generation and editing through Replicate."""
 
 import io
 from typing import Any
@@ -37,10 +32,7 @@ class NanoBanana3Model(BaseModel):
     @property
     def description(self) -> str:
         """Model description"""
-        return _(
-            "Google's image generation and editing model with native "
-            "transparent backgrounds, object cutouts, and output up to 8K"
-        )
+        return _("Google's image model with transparency and up to 8K output")
 
     @property
     def display_name(self) -> str:
@@ -54,13 +46,8 @@ class NanoBanana3Model(BaseModel):
 
     @property
     def max_reference_images(self) -> int:
-        """Maximum number of reference images for generation"""
+        """Plugin input limit. Edits reserve one slot for the GIMP export."""
         return 14
-
-    @property
-    def max_reference_images_edit(self) -> int:
-        """Maximum number of reference images for editing"""
-        return 13
 
     @property
     def name(self) -> str:
@@ -72,6 +59,11 @@ class NanoBanana3Model(BaseModel):
         """Input formats accepted by the plugin for this model."""
         return ["image/png", "image/jpeg", "image/webp"]
 
+    @property
+    def transparent_output_format(self) -> OutputFormat:
+        """Transparent images and cutouts always use PNG."""
+        return OutputFormat.PNG
+
     def build_edit_input(
         self,
         prompt: str,
@@ -80,50 +72,19 @@ class NanoBanana3Model(BaseModel):
         user_settings: dict[str, Any] | None = None,
         **kwargs,
     ) -> dict[str, Any]:
-        """
-        Build input dictionary for image editing
-
-        Args:
-            prompt: Text prompt for editing
-            main_image: Main image to edit (file object or bytes)
-            reference_images: Optional list of reference image file objects
-            user_settings: User's saved settings for this model
-            **kwargs: Additional parameters (override user_settings)
-
-        Returns:
-            Dictionary of input parameters for the Replicate API
-        """
-        image_input = []
-
+        """Match the aspect ratio of the GIMP image or selected region."""
         if isinstance(main_image, bytes):
-            image_input.append(io.BytesIO(main_image))
-        else:
-            image_input.append(main_image)
+            main_image = io.BytesIO(main_image)
+            main_image.name = "image.png"
 
-        if reference_images:
-            image_input.extend(
-                reference_images[: self.max_reference_images_edit]
-            )
-
-        params = self.build_parameters_dict(user_settings or {})
-
-        for key, value in kwargs.items():
-            if key in params:
-                params[key] = value
-
-        model_input = {
-            "prompt": prompt,
-            "image_input": image_input,
-            "resolution": params.get("resolution", "1K"),
-            "aspect_ratio": "match_input_image",
-            "output_format": params.get("output_format", "jpg"),
-            "thinking_level": params.get("thinking_level", "high"),
-            "transparent_background": params.get(
-                "transparent_background", False
-            ),
-        }
-
-        return model_input
+        # Nano Banana 3 takes its aspect ratio from the last input image.
+        kwargs["aspect_ratio"] = "match_input_image"
+        return self.build_generation_input(
+            prompt,
+            reference_images=[*(reference_images or []), main_image],
+            user_settings=user_settings,
+            **kwargs,
+        )
 
     def build_generation_input(
         self,
@@ -132,37 +93,21 @@ class NanoBanana3Model(BaseModel):
         user_settings: dict[str, Any] | None = None,
         **kwargs,
     ) -> dict[str, Any]:
-        """
-        Build input dictionary for image generation
+        """Build a request using validated settings and overrides."""
+        params = self.build_parameters_dict({**(user_settings or {}), **kwargs})
+        if (
+            not reference_images
+            and params["aspect_ratio"] == "match_input_image"
+        ):
+            params["aspect_ratio"] = "1:1"
+        if params["transparent_background"]:
+            params["output_format"] = self.transparent_output_format.value
 
-        Args:
-            prompt: Text prompt for generation
-            reference_images: Optional list of reference image file objects
-            user_settings: User's saved settings for this model
-            **kwargs: Additional parameters (override user_settings)
-
-        Returns:
-            Dictionary of input parameters for the Replicate API
-        """
-        params = self.build_parameters_dict(user_settings or {})
-
-        for key, value in kwargs.items():
-            if key in params:
-                params[key] = value
-
-        model_input = {
+        return {
             "prompt": prompt,
             "image_input": reference_images or [],
-            "resolution": params.get("resolution", "1K"),
-            "aspect_ratio": params.get("aspect_ratio", "1:1"),
-            "output_format": params.get("output_format", "jpg"),
-            "thinking_level": params.get("thinking_level", "high"),
-            "transparent_background": params.get(
-                "transparent_background", False
-            ),
+            **params,
         }
-
-        return model_input
 
     def get_parameter_definitions(self) -> list[ParameterDefinition]:
         """Get list of configurable parameters for Nano Banana 3"""
@@ -182,10 +127,14 @@ class NanoBanana3Model(BaseModel):
             ParameterDefinition(
                 name="aspect_ratio",
                 param_type=ParameterType.CHOICE,
-                default_value="1:1",
+                default_value="match_input_image",
                 label=_("Aspect Ratio"),
-                description=_("Aspect ratio of the generated image"),
+                description=_(
+                    "Choose a ratio or match the last reference image. "
+                    "Without a reference, matching gives a square image."
+                ),
                 choices=[
+                    "match_input_image",
                     "1:1",
                     "2:3",
                     "3:2",
@@ -197,6 +146,7 @@ class NanoBanana3Model(BaseModel):
                     "16:9",
                     "21:9",
                 ],
+                choice_labels={"match_input_image": _("Match last reference")},
                 supported_modes=[ParameterMode.GENERATE],
             ),
             ParameterDefinition(
@@ -204,10 +154,7 @@ class NanoBanana3Model(BaseModel):
                 param_type=ParameterType.CHOICE,
                 default_value="jpg",
                 label=_("Output Format"),
-                description=_(
-                    "Format of the output image. Transparent backgrounds "
-                    "are always returned as png."
-                ),
+                description=_("Format of the output image"),
                 choices=["jpg", "png"],
                 supported_modes=[ParameterMode.BOTH],
             ),
@@ -217,22 +164,22 @@ class NanoBanana3Model(BaseModel):
                 default_value=False,
                 label=_("Transparent Background"),
                 description=_(
-                    "Generate an image with a transparent background. "
-                    "When editing, this removes the background from the "
-                    "input image."
+                    "Use a transparent PNG. For edits, describe what to keep."
                 ),
                 supported_modes=[ParameterMode.BOTH],
             ),
             ParameterDefinition(
                 name="thinking_level",
                 param_type=ParameterType.CHOICE,
-                default_value="high",
+                default_value="medium",
                 label=_("Thinking Level"),
-                description=_(
-                    "How much the model reasons before generating. "
-                    "Minimal is faster and works well for drafts."
-                ),
-                choices=["high", "minimal"],
+                description=_("Lower thinking levels speed up generation."),
+                choices=["high", "medium", "minimal"],
+                choice_labels={
+                    "high": _("High"),
+                    "medium": _("Medium"),
+                    "minimal": _("Minimal"),
+                },
                 supported_modes=[ParameterMode.BOTH],
             ),
         ]

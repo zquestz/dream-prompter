@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dream Prompter 1.7.0\n"
+"Project-Id-Version: Dream Prompter 1.8.0\n"
 "Report-Msgid-Bugs-To: quest@mac.com\n"
-"POT-Creation-Date: 2026-10-06 18:16-1000\n"
-"PO-Revision-Date: 2026-10-06 18:04-1000\n"
+"POT-Creation-Date: 2026-12-19 12:37-1000\n"
+"PO-Revision-Date: 2026-12-19 12:34-1000\n"
 "Last-Translator: Translation Team\n"
 "Language-Team: Korean\n"
 "Language: ko\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: dialog_gtk.py:742
+#: dialog_gtk.py:777
 #, python-brace-format
 msgid "({size:.0f} KiB)"
 msgstr "({size:.0f} KiB)"
 
-#: dialog_gtk.py:738
+#: dialog_gtk.py:773
 #, python-brace-format
 msgid "({size:.1f} MiB)"
 msgstr "({size:.1f} MiB)"
@@ -45,11 +45,11 @@ msgstr "AI 생성: {prompt}"
 msgid "AI Layer"
 msgstr "AI 레이어"
 
-#: dialog_gtk.py:466
+#: dialog_gtk.py:498
 msgid "AI Model"
 msgstr "AI 모델"
 
-#: dialog_gtk.py:655
+#: dialog_gtk.py:690
 msgid "AI Prompt"
 msgstr "AI 프롬프트"
 
@@ -72,7 +72,7 @@ msgstr[0] "{count}개 레이어 추가됨"
 msgid "Adding layer {num}..."
 msgstr "레이어 {num} 추가 중..."
 
-#: dialog_gtk.py:312
+#: dialog_gtk.py:344
 msgid "Additional Images (Optional)"
 msgstr "추가 이미지 (선택사항)"
 
@@ -83,8 +83,9 @@ msgstr "모든 파일"
 #: models/flux_pro.py:177 models/gpt_image.py:149 models/gpt_image_2.py:148
 #: models/grok_imagine_image_2.py:179 models/imagen.py:142
 #: models/nano_banana.py:162 models/nano_banana_2.py:182
-#: models/nano_banana_pro.py:177 models/qwen_image.py:177
-#: models/seedream.py:176 models/stable_diffusion_large_turbo.py:177
+#: models/nano_banana_3.py:131 models/nano_banana_pro.py:177
+#: models/qwen_image.py:177 models/seedream.py:176
+#: models/stable_diffusion_large_turbo.py:177
 msgid "Aspect Ratio"
 msgstr "종횡비"
 
@@ -122,7 +123,7 @@ msgstr "Replicate 편집 요청 구축 중..."
 msgid "ByteDance's flagship model for sharp 1K and 2K images"
 msgstr "선명한 1K 및 2K 이미지를 위한 ByteDance의 플래그십 모델"
 
-#: dialog_events.py:220 dialog_gtk.py:410
+#: dialog_events.py:220 dialog_gtk.py:442
 msgid "Cancel"
 msgstr "취소"
 
@@ -134,7 +135,15 @@ msgstr "취소 중..."
 msgid "Cfg"
 msgstr "Cfg"
 
-#: dialog_gtk.py:340
+#: models/nano_banana_3.py:133
+msgid ""
+"Choose a ratio or match the last reference image. Without a reference, "
+"matching gives a square image."
+msgstr ""
+"종횡비를 선택하거나 마지막 참조 이미지에 맞춥니다. 참조 이미지 없이 맞추기를 "
+"선택하면 정사각형 이미지가 생성됩니다."
+
+#: dialog_gtk.py:372
 msgid "Clear selected files"
 msgstr "선택한 파일 지우기"
 
@@ -201,7 +210,7 @@ msgstr "Dream Prompter - AI 이미지 생성기/편집기"
 msgid "Dream Prompter..."
 msgstr "Dream Prompter..."
 
-#: dialog_gtk.py:520
+#: dialog_gtk.py:552
 msgid "Edit Image"
 msgstr "이미지 편집"
 
@@ -213,7 +222,7 @@ msgstr "편집 모드에는 선택된 레이어가 필요합니다"
 msgid "Enable speed optimizations"
 msgstr "속도 최적화 활성화"
 
-#: dialog_gtk.py:373
+#: dialog_gtk.py:405
 msgid "Enter your Replicate API key"
 msgstr "Replicate API 키를 입력하세요"
 
@@ -251,7 +260,7 @@ msgstr "Flux 2 Pro"
 #: models/gpt_image.py:211 models/gpt_image_2.py:196
 #: models/gpt_image_2_5_sunburst.py:239 models/imagen.py:152
 #: models/nano_banana.py:183 models/nano_banana_2.py:207
-#: models/nano_banana_pro.py:198
+#: models/nano_banana_3.py:157 models/nano_banana_pro.py:198
 msgid "Format of the output image"
 msgstr "출력 이미지의 형식"
 
@@ -276,11 +285,11 @@ msgstr "GPT Image 2"
 msgid "GPT Image 2.5 Sunburst"
 msgstr "GPT Image 2.5 Sunburst"
 
-#: dialog_events.py:189 dialog_gtk.py:415
+#: dialog_events.py:189 dialog_gtk.py:447
 msgid "Generate Edit"
 msgstr "편집 생성"
 
-#: dialog_events.py:192 dialog_gtk.py:525
+#: dialog_events.py:192 dialog_gtk.py:557
 msgid "Generate Image"
 msgstr "이미지 생성"
 
@@ -301,7 +310,7 @@ msgid ""
 msgstr ""
 "생성 품질. Medium은 최상의 결과를 생성하며, low는 더 빠르고 저렴합니다."
 
-#: dialog_gtk.py:393
+#: dialog_gtk.py:425
 #, python-brace-format
 msgid "Get your API key from <a href=\"{url}\">Replicate</a>"
 msgstr "<a href=\"{url}\">Replicate</a>에서 API 키를 가져오세요"
@@ -325,6 +334,10 @@ msgid ""
 msgstr ""
 "대화형 편집, 다중 이미지 융합 및 캐릭터 일관성을 갖춘 Google의 빠른 이미지 생"
 "성 모델"
+
+#: models/nano_banana_3.py:35
+msgid "Google's image model with transparency and up to 8K output"
+msgstr "투명 배경과 최대 8K 출력을 지원하는 Google 이미지 모델"
 
 #: models/nano_banana_pro.py:39
 msgid "Google's state of the art image generation and editing model"
@@ -354,6 +367,10 @@ msgstr "텍스트-이미지 모드에서 생성된 이미지의 높이."
 #: dialog_events.py:288
 msgid "Hide API key"
 msgstr "API 키 숨기기"
+
+#: models/nano_banana_3.py:179
+msgid "High"
+msgstr "높음"
 
 #: models/flux_pro.py:39
 msgid "High-quality image generation and editing model"
@@ -418,9 +435,17 @@ msgstr "입력 충실도"
 msgid "Logs"
 msgstr "로그"
 
+#: models/nano_banana_3.py:176
+msgid "Lower thinking levels speed up generation."
+msgstr "사고 수준을 낮추면 이미지 생성 속도가 빨라집니다."
+
 #: models/qwen_image.py:196
 msgid "Match Reference Image"
 msgstr "참조 이미지에 맞추기"
+
+#: models/nano_banana_3.py:149
+msgid "Match last reference"
+msgstr "마지막 참조 이미지에 맞추기"
 
 #: image_validation.py:36
 #, python-brace-format
@@ -433,6 +458,14 @@ msgstr[0] "편집 모드에서는 최대 {max}개의 참조 이미지가 허용�
 msgid "Maximum {max} reference image allowed."
 msgid_plural "Maximum {max} reference images allowed."
 msgstr[0] "최대 {max}개의 참조 이미지가 허용됩니다."
+
+#: models/nano_banana_3.py:180
+msgid "Medium"
+msgstr "중간"
+
+#: models/nano_banana_3.py:181
+msgid "Minimal"
+msgstr "최소"
 
 #: dialog_gtk.py:264
 msgid "Model Settings"
@@ -455,6 +488,10 @@ msgstr "Nano Banana (Gemini 2.5 Flash Image)"
 #: models/nano_banana_2.py:48
 msgid "Nano Banana 2 (Gemini 3.1 Flash Image)"
 msgstr "Nano Banana 2 (Gemini 3.1 Flash Image)"
+
+#: models/nano_banana_3.py:40
+msgid "Nano Banana 3"
+msgstr "Nano Banana 3"
 
 #: models/nano_banana_pro.py:44
 msgid "Nano Banana Pro (Gemini 3 Pro)"
@@ -481,7 +518,7 @@ msgstr "아니요"
 msgid "No GIMP image provided for editing"
 msgstr "편집할 GIMP 이미지가 제공되지 않았습니다"
 
-#: dialog_gtk.py:329 dialog_gtk.py:800
+#: dialog_gtk.py:361 dialog_gtk.py:835
 msgid "No additional images selected"
 msgstr "추가 이미지가 선택되지 않았습니다"
 
@@ -546,7 +583,7 @@ msgstr "정밀한 편집 제어를 지원하는 OpenAI의 이미지 생성 및 �
 msgid "OpenAI's next generation image generation model"
 msgstr "OpenAI의 차세대 이미지 생성 모델"
 
-#: dialog_gtk.py:513
+#: dialog_gtk.py:545
 msgid "Operation Mode"
 msgstr "작업 모드"
 
@@ -567,8 +604,9 @@ msgstr "출력 압축"
 #: models/flux_pro.py:268 models/gpt_image.py:210 models/gpt_image_2.py:195
 #: models/gpt_image_2_5_sunburst.py:238 models/imagen.py:151
 #: models/nano_banana.py:182 models/nano_banana_2.py:206
-#: models/nano_banana_pro.py:197 models/qwen_image_edit_plus.py:175
-#: models/seedream.py:195 models/stable_diffusion_large_turbo.py:229
+#: models/nano_banana_3.py:156 models/nano_banana_pro.py:197
+#: models/qwen_image_edit_plus.py:175 models/seedream.py:195
+#: models/stable_diffusion_large_turbo.py:229
 msgid "Output Format"
 msgstr "출력 형식"
 
@@ -641,7 +679,7 @@ msgstr "향상된 텍스트 렌더링을 갖춘 Qwen의 차세대 모델"
 msgid "Random seed for reproducible results (-1 = random)"
 msgstr "재현 가능한 결과를 위한 랜덤 시드 (-1 = 랜덤)"
 
-#: dialog_gtk.py:704
+#: dialog_gtk.py:739
 msgid "Ready"
 msgstr "준비"
 
@@ -649,7 +687,7 @@ msgstr "준비"
 msgid "Remove the selected reference images to continue."
 msgstr "계속하려면 선택한 참조 이미지를 제거하세요."
 
-#: dialog_gtk.py:364
+#: dialog_gtk.py:396
 msgid "Replicate API Key"
 msgstr "Replicate API 키"
 
@@ -663,7 +701,8 @@ msgid "Replicate API not available. Please install replicate"
 msgstr "Replicate API를 사용할 수 없습니다. replicate를 설치해주세요"
 
 #: models/flux_pro.py:198 models/grok_imagine_image_2.py:203
-#: models/nano_banana_2.py:170 models/nano_banana_pro.py:168
+#: models/nano_banana_2.py:170 models/nano_banana_3.py:119
+#: models/nano_banana_pro.py:168
 msgid "Resolution"
 msgstr "해상도"
 
@@ -677,7 +716,7 @@ msgstr "메가픽셀 단위의 해상도. 최대 4MP까지 가능하지만 2MP �
 msgid "Resolution of the generated image"
 msgstr "생성된 이미지의 해상도"
 
-#: models/nano_banana_2.py:172
+#: models/nano_banana_2.py:172 models/nano_banana_3.py:121
 msgid ""
 "Resolution of the generated image. Higher resolutions take longer to "
 "generate."
@@ -709,7 +748,7 @@ msgstr "Seedream 5 Pro"
 msgid "Select"
 msgstr "선택"
 
-#: dialog_gtk.py:321
+#: dialog_gtk.py:353
 msgid "Select Images..."
 msgstr "이미지 선택..."
 
@@ -748,7 +787,7 @@ msgstr "배경을 투명 또는 불투명으로 설정"
 msgid "Show API key"
 msgstr "API 키 표시"
 
-#: dialog_gtk.py:385
+#: dialog_gtk.py:417
 msgid "Show/Hide API key"
 msgstr "API 키 표시/숨기기"
 
@@ -777,6 +816,10 @@ msgstr "생성된 이미지의 품질"
 msgid "The selected model does not support this operation."
 msgstr "선택한 모델은 이 작업을 지원하지 않습니다."
 
+#: models/nano_banana_3.py:175
+msgid "Thinking Level"
+msgstr "사고 수준"
+
 #: dialog_events.py:355 image_validation.py:50
 msgid "This model accepts no additional images in edit mode."
 msgstr "이 모델은 편집 모드에서 추가 이미지를 지원하지 않습니다."
@@ -790,15 +833,20 @@ msgid ""
 "Transform existing images or generate new images using advanced AI models "
 "from Replicate with natural language prompts. Choose from multiple models "
 "including Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image 2.5 Sunburst, "
-"Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana Pro, "
-"Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and Stable Diffusion "
-"3.5 Large Turbo."
+"Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, Nano Banana 3, "
+"Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, and "
+"Stable Diffusion 3.5 Large Turbo."
 msgstr ""
 "자연어 프롬프트를 사용하여 Replicate의 고급 AI 모델로 기존 이미지를 변환하거"
 "나 새 이미지를 생성합니다. Flux 2 Pro, GPT Image 1.5, GPT Image 2, GPT Image "
 "2.5 Sunburst, Grok Imagine Image 2, Imagen 4, Nano Banana, Nano Banana 2, "
-"Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, Seedream 5 Pro, "
-"Stable Diffusion 3.5 Large Turbo를 포함한 여러 모델 중에서 선택하세요."
+"Nano Banana 3, Nano Banana Pro, Qwen Image 2 Pro, Qwen Image Edit 2511, "
+"Seedream 5 Pro, Stable Diffusion 3.5 Large Turbo를 포함한 여러 모델 중에서 선"
+"택하세요."
+
+#: models/nano_banana_3.py:165
+msgid "Transparent Background"
+msgstr "투명 배경"
 
 #: dialog_threads.py:228
 #, python-brace-format
@@ -830,6 +878,10 @@ msgid ""
 msgstr ""
 "실시간 정보를 기반으로 이미지를 생성하기 위해 Google 웹 검색 그라운딩을 사용"
 "합니다"
+
+#: models/nano_banana_3.py:167
+msgid "Use a transparent PNG. For edits, describe what to keep."
+msgstr "배경이 투명한 PNG를 생성합니다. 편집할 때는 남길 부분을 설명하세요."
 
 #: models/qwen_image.py:198
 msgid ""
@@ -872,7 +924,7 @@ msgstr "OpenAI API 키 (선택 사항 - 제공되지 않으면 프록시 사용)
 msgid "xAI's general-purpose image generation and editing model"
 msgstr "xAI의 범용 이미지 생성 및 편집 모델"
 
-#: dialog_gtk.py:813
+#: dialog_gtk.py:848
 #, python-brace-format
 msgid "{count} image selected"
 msgid_plural "{count} images selected"
@@ -883,7 +935,7 @@ msgstr[0] "{count}개 이미지 선택됨"
 msgid "{original} (AI Edit: {prompt})"
 msgstr "{original} (AI 편집: {prompt})"
 
-#: dialog_gtk.py:735
+#: dialog_gtk.py:770
 #, python-brace-format
 msgid "⚠️ ({size:.1f} MiB - Max Size Exceeded)"
 msgstr "⚠️ ({size:.1f} MiB - 최대 크기 초과)"
